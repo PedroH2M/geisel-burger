@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fire: #ff4500;
+  --color-fire-deep: #e03a00;
+  --color-amber: #e08e24;
+  --color-amber-bright: #f5a623;
+  --color-obsidian: #0b0a09;
+  --color-charcoal: #161412;
+  --color-charcoal-elevated: #211d1a;
+  --color-cream: #faf5ec;
+  --color-muted: #b6ada0;
+
+  --font-display: "Bebas Neue", Impact, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    background-color: var(--color-obsidian);
+    color: var(--color-cream);
+    scroll-padding-top: 88px;
+  }
+
+  html {
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-obsidian);
+    color: var(--color-cream);
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber-bright);
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+/* Tactile press microinteraction (better-motion: 0.96 over 150ms ease-out) */
+.btn-tactile {
+  transition:
+    transform 150ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 220ms ease;
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* Editorial sheen sweep on primary CTAs */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 550ms cubic-bezier(0.2, 0, 0, 1);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+/* Smooth GPU-friendly subtle grid noise overlay */
+.bg-grain {
+  background-image: radial-gradient(rgba(250, 245, 236, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-tactile,
+  .btn-sheen::after {
+    transition: none;
+  }
+}
